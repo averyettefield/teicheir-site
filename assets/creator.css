@@ -1220,3 +1220,21 @@ html,body.creator-site{background-color:#fce8ef;background-image:none;}
 .creator-site .mascot-charm:hover { transform: scale(1.2); }
 
 .creator-site footer .footer-note { text-align: center; padding-inline: clamp(52px, 12vw, 85px); }
+
+/* Center each page selection in the mobile dropdown. */
+@media (max-width: 760px) {
+  .creator-site #site-nav.open {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .creator-site #site-nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+  }
+}
