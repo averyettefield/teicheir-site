@@ -1238,3 +1238,5 @@ html,body.creator-site{background-color:#fce8ef;background-image:none;}
     text-align: center;
   }
 }
+/* White backdrop for the recent Instagram photographs. */
+.creator-site .instagram-page { background: #fff; padding-inline: clamp(16px, 3vw, 32px); }
