@@ -144,7 +144,17 @@
  .creator-site .homepage-booklets .brand-edit { transition:none; }
  .creator-site .homepage-booklets .brand-edit:hover { transform:none; }
 }
-</style></head>
+</style><style>.homepage-booklets .brand-edit[data-page="1"]:has(#newspaper-next:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-2.png"); --corner-cut:polygon(90% 100%,100% 90%,100% 100%); }
+.homepage-booklets .brand-edit[data-page="2"]:has(#newspaper-next:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-3.png"); --corner-cut:polygon(90% 100%,100% 90%,100% 100%); }
+.homepage-booklets .brand-edit[data-page="2"]:has(#newspaper-prev:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-1.png"); --corner-cut:polygon(0 90%,10% 100%,0 100%); }
+.homepage-booklets .brand-edit[data-page="3"]:has(#newspaper-next:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-4.png"); --corner-cut:polygon(90% 100%,100% 90%,100% 100%); }
+.homepage-booklets .brand-edit[data-page="3"]:has(#newspaper-prev:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-2.png"); --corner-cut:polygon(0 90%,10% 100%,0 100%); }
+.homepage-booklets .brand-edit[data-page="4"]:has(#newspaper-next:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-5.png"); --corner-cut:polygon(90% 100%,100% 90%,100% 100%); }
+.homepage-booklets .brand-edit[data-page="4"]:has(#newspaper-prev:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-3.png"); --corner-cut:polygon(0 90%,10% 100%,0 100%); }
+.homepage-booklets .brand-edit[data-page="5"]:has(#newspaper-next:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-6.png"); --corner-cut:polygon(90% 100%,100% 90%,100% 100%); }
+.homepage-booklets .brand-edit[data-page="5"]:has(#newspaper-prev:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-4.png"); --corner-cut:polygon(0 90%,10% 100%,0 100%); }
+.homepage-booklets .brand-edit[data-page="6"]:has(#newspaper-prev:is(:hover,:focus-visible):enabled) { --corner-preview:url("assets/optimized/edit-2026-12-page-5.png"); --corner-cut:polygon(0 90%,10% 100%,0 100%); }
+.creator-site .homepage-booklets .brand-edit[data-page] { background:transparent; border-color:transparent; box-shadow:none; } .homepage-booklets .brand-edit[data-page]::after { display:none; }</style></head>
   <body class="creator-site">
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -176,15 +186,14 @@
           aria-label="The Teicheir edit: gaming, lifestyle, creative"
         >
           <div class="newspaper-pages" id="newspaper-pages">
-          <section class="newspaper-page newspaper-front-artwork" aria-label="Front page">
-<div class="newspaper-cover-front"><img src="assets/optimized/edit-december-page-1.png" width="1414" height="2000" fetchpriority="high" alt="The Teicheir Edit. Teicheir takes on the internet. Lights, people, and a thousand untold stories. The world of Teicheir, an analog heart in a digital world, and the girl behind Teicheir."></div>
-</section>
-<section class="newspaper-page newspaper-profile-artwork" aria-label="December monthly news" hidden>
-<img src="assets/optimized/edit-december-page-2.png" width="1414" height="2000" alt="Teicheir Monthly News, December 10, 2026. December in the life of Teicheir: Christmas in the capital, creative pursuits, college finals, and closing the chapter of 2026.">
-</section>
-</div><div class="newspaper-controls" aria-label="Newspaper page controls">
+          <section class="newspaper-page newspaper-front-artwork" aria-label="Front page"><div class="newspaper-cover-front"><img src="assets/optimized/edit-2026-12-page-1.png" width="1414" height="2000" alt="Introducing the woman behind Teicheir" fetchpriority="high"></div></section>
+<section class="newspaper-page newspaper-profile-artwork" aria-label="Annette Directory: creative, technical and professional pursuits" hidden><img src="assets/optimized/edit-2026-12-page-2.png" width="1414" height="2000" alt="Annette Directory: creative, technical and professional pursuits"></section>
+<section class="newspaper-page newspaper-profile-artwork" aria-label="The Personal Column: December in the life of Teicheir" hidden><img src="assets/optimized/edit-2026-12-page-3.png" width="1414" height="2000" alt="The Personal Column: December in the life of Teicheir"></section>
+<section class="newspaper-page newspaper-profile-artwork" aria-label="Technology: digital creativity and research interests" hidden><img src="assets/optimized/edit-2026-12-page-4.png" width="1414" height="2000" alt="Technology: digital creativity and research interests"></section>
+<section class="newspaper-page newspaper-profile-artwork" aria-label="Favorites: Southern December and entertainment" hidden><img src="assets/optimized/edit-2026-12-page-5.png" width="1414" height="2000" alt="Favorites: Southern December and entertainment"></section>
+<section class="newspaper-page newspaper-profile-artwork" aria-label="Business and Enterprise: creative and professional development" hidden><img src="assets/optimized/edit-2026-12-page-6.png" width="1414" height="2000" alt="Business and Enterprise: creative and professional development"></section> </div><div class="newspaper-controls" aria-label="Newspaper page controls">
             <button type="button" id="newspaper-prev" aria-label="Previous newspaper page" title="Turn back" aria-controls="newspaper-pages" disabled></button>
-            <span id="newspaper-status" role="status" aria-live="polite">Page 1 of 2</span>
+            <span id="newspaper-status" role="status" aria-live="polite">Page 1 of 6</span>
             <button type="button" id="newspaper-next" aria-label="Next newspaper page" title="Turn the page" aria-controls="newspaper-pages">Next →</button>
           </div>
         </div>
