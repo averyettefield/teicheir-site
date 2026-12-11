@@ -1240,3 +1240,7 @@ html,body.creator-site{background-color:#fce8ef;background-image:none;}
 }
 /* White backdrop for the recent Instagram photographs. */
 .creator-site .instagram-page { background: #fff; padding-inline: clamp(16px, 3vw, 32px); }
+
+@media (max-width:760px) {
+ .creator-site .instagram-page { background:transparent; padding-inline:0; border:0; box-shadow:none; }
+}

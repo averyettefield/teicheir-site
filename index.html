@@ -128,7 +128,11 @@
         clip-path: var(--corner-cut);
       }
     </style>
-</head>
+<style>
+.creator-site .homepage-booklets .brand-edit { aspect-ratio:1414 / 2000; height:auto; }
+.homepage-booklets .newspaper-front-artwork img,
+.homepage-booklets .newspaper-profile-artwork img { object-fit:contain; clip-path:none; }
+</style></head>
   <body class="creator-site">
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -161,32 +165,14 @@
         >
           <div class="newspaper-pages" id="newspaper-pages">
           <section class="newspaper-page newspaper-front-artwork" aria-label="Front page">
-          <div class="newspaper-cover-front">
-            <img src="assets/optimized/edit-front-grey.png" width="1026" height="1536" fetchpriority="high" alt="" aria-describedby="front-page-transcript">
-            <div class="sr-only" id="front-page-transcript">
-              <h2>The Teicheir Edit</h2>
-              <p>Digital edition. August First Twenty-Twenty-Six. Austin, Texas. Vol. 01.</p>
-              <p>A celebration of creative expression.</p>
-              <h3>Teicheir takes on the internet</h3>
-              <p>Creative direction, digital strategy, marketing, and brand curation—bringing ideas into a world people can recognize and connect with.</p>
-              <p>Creative &amp; Digital Strategy. Through the Teicheir lens.</p>
-              <h3>At ACL, behind the scenes</h3>
-              <p>At ACL, I stepped into the festival as press, bringing the same curiosity that shapes my creative work. Live events are full of stories: the energy of a crowd, the setting, and the small details that make a moment feel like it belongs to a place. The experience brought my interests in media, live photography, and storytelling together.</p>
-            </div>
-          </div>
-          <div class="newspaper-cover-back" aria-hidden="true"><div class="edit-top"><span>Behind the Content</span></div><h3>One creator.<br>Different sides.</h3><p>Gaming, lifestyle, and creative stories through the Teicheir lens.</p></div>
-      </section>
-          <section class="newspaper-page newspaper-profile-artwork" aria-label="Creator profile" hidden>
-            <img src="assets/optimized/edit-interview-clean.png" width="1060" height="1402" alt="In conversation with Teicheir. A black-and-white portrait, six interview questions, and a creative focus on photography, production, modeling, creative direction, and content creation in Austin, Texas.">
-          </section>
-
-          <section class="newspaper-page newspaper-profile-artwork newspaper-creative-profile" aria-label="Creative profile" hidden>
-            <img src="assets/optimized/edit-profile-grey.png" width="1122" height="1402" alt="The Teicheir Edit, page 3 of 3. A creative profile of Teicheir in Austin, Texas, with a portrait, a paddleboarding photograph, and focus areas in photography, production, modeling, and creative direction. Available for projects, events, and travel.">
-          </section>
-          </div>
-          <div class="newspaper-controls" aria-label="Newspaper page controls">
+<div class="newspaper-cover-front"><img src="assets/optimized/edit-december-page-1.png" width="1414" height="2000" fetchpriority="high" alt="The Teicheir Edit. Teicheir takes on the internet. Lights, people, and a thousand untold stories. The world of Teicheir, an analog heart in a digital world, and the girl behind Teicheir."></div>
+</section>
+<section class="newspaper-page newspaper-profile-artwork" aria-label="December monthly news" hidden>
+<img src="assets/optimized/edit-december-page-2.png" width="1414" height="2000" alt="Teicheir Monthly News, December 10, 2026. December in the life of Teicheir: Christmas in the capital, creative pursuits, college finals, and closing the chapter of 2026.">
+</section>
+</div><div class="newspaper-controls" aria-label="Newspaper page controls">
             <button type="button" id="newspaper-prev" aria-label="Previous newspaper page" title="Turn back" aria-controls="newspaper-pages" disabled></button>
-            <span id="newspaper-status" role="status" aria-live="polite">Page 1 of 3</span>
+            <span id="newspaper-status" role="status" aria-live="polite">Page 1 of 2</span>
             <button type="button" id="newspaper-next" aria-label="Next newspaper page" title="Turn the page" aria-controls="newspaper-pages">Next →</button>
           </div>
         </div>
