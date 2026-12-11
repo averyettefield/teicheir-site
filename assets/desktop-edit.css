@@ -3,7 +3,7 @@
  .creator-site .homepage-booklets .edit-mobile-original { display:none; }
  .creator-site .homepage-booklets .edit-reader-inline { display:block; position:relative; width:min(100%,1200px); margin:0 auto; perspective:1800px; }
  .edit-inline-spread { display:flex; width:100%; aspect-ratio:2828/2000; box-shadow:0 6px 18px #00000014; transition:transform .25s,box-shadow .25s; }
- .edit-reader-inline.is-single { width:min(50%,600px); max-width:none; }
+ .creator-site .homepage-booklets .edit-reader-inline.is-single { width:min(50%,600px); max-width:none; }
  .edit-reader-inline.is-single .edit-inline-spread { aspect-ratio:1414/2000; }
  .edit-inline-leaf { flex:1; min-width:0; position:relative; background:#fff; }
  .edit-inline-leaf img { display:block; width:100%; height:100%; object-fit:contain; }
