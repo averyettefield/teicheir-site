@@ -164,7 +164,29 @@
 .creator-site .homepage-booklets #newspaper-prev { left:0; right:auto; }
 .creator-site .homepage-booklets #newspaper-next { right:0; left:auto; }
 .creator-site .homepage-booklets .newspaper-controls button:disabled { cursor:default; }
-</style><link rel="stylesheet" href="assets/desktop-edit.css?v=inline-spread-2"><script src="assets/desktop-edit.js?v=inline-spread-2" defer></script></head>
+</style><style>.edit-reader-inline { display:none; }
+@media(min-width:761px) {
+ .creator-site .homepage-booklets .edit-mobile-original { display:none; }
+ .creator-site .homepage-booklets .edit-reader-inline { display:block; position:relative; width:min(100%,1200px); margin:0 auto; perspective:1800px; }
+ .edit-inline-spread { display:flex; width:100%; aspect-ratio:2828/2000; box-shadow:0 6px 18px #00000014; transition:transform .25s,box-shadow .25s; }
+ .edit-reader-inline.is-single { max-width:600px; }
+ .edit-reader-inline.is-single .edit-inline-spread { aspect-ratio:1414/2000; }
+ .edit-inline-leaf { flex:1; min-width:0; position:relative; background:#fff; }
+ .edit-inline-leaf img { display:block; width:100%; height:100%; object-fit:contain; }
+ .edit-reader-inline:not(.is-single) .edit-inline-leaf::after { content:''; position:absolute; inset:0; pointer-events:none; }
+ .edit-reader-inline:not(.is-single) .edit-inline-leaf:first-child::after { background:linear-gradient(90deg,transparent 90%,#0000001c); }
+ .edit-reader-inline:not(.is-single) .edit-inline-leaf:last-child::after { background:linear-gradient(90deg,#0000001c,transparent 10%); }
+ .edit-reader-inline .edit-inline-prev,.edit-reader-inline .edit-inline-next { position:absolute; top:0; bottom:28px; width:50%; padding:0; border:0; background:transparent!important; box-shadow:none; cursor:pointer; z-index:2; }
+ .edit-inline-prev { left:0; } .edit-inline-next { right:0; }
+ .edit-reader-inline button:disabled { cursor:default; }
+ .edit-reader-inline button:focus-visible { outline:2px solid #986277; outline-offset:3px; }
+ .edit-inline-status { text-align:center; font:13px Georgia,serif; margin:12px 0 0; color:#695c60; }
+ .edit-inline-ghost { position:absolute; top:0; left:50%; translate:-50% 0; display:flex; pointer-events:none; z-index:3; }
+ .edit-inline-ghost .edit-inline-leaf { width:50%; }
+ .edit-reader-inline:hover .edit-inline-spread { transform:translateY(-4px); box-shadow:0 10px 22px #00000018; }
+}
+@media(prefers-reduced-motion:reduce) { .edit-inline-spread { transition:none; } .edit-reader-inline:hover .edit-inline-spread { transform:none; } }
+</style></head>
   <body class="creator-site">
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -246,7 +268,60 @@
         </div>
       </div>
     </footer>
-  </body>
+  <script>(() => {
+  const sheet = document.querySelector('.brand-edit');
+  if (!sheet) return;
+  const pages = [...sheet.querySelectorAll('.newspaper-page img')];
+  const reader = document.createElement('div');
+  reader.className = 'edit-reader-inline';
+  reader.setAttribute('aria-label', 'The Teicheir Edit');
+  reader.tabIndex = 0;
+  reader.innerHTML = '<div class="edit-inline-spread"></div><button class="edit-inline-prev" aria-label="Previous newspaper pages"></button><button class="edit-inline-next" aria-label="Next newspaper pages"></button><p class="edit-inline-status" role="status" aria-live="polite"></p>';
+  sheet.after(reader);
+  sheet.classList.add('edit-mobile-original');
+  const spread = reader.querySelector('.edit-inline-spread');
+  const previous = reader.querySelector('.edit-inline-prev');
+  const next = reader.querySelector('.edit-inline-next');
+  const states = [[0]];
+  for (let i = 1; i < pages.length; i += 2) states.push([i, i + 1].filter(n => n < pages.length));
+  let state = 0, busy = false;
+  function render() {
+    spread.replaceChildren();
+    const indexes = states[state];
+    reader.classList.toggle('is-single', indexes.length === 1);
+    indexes.forEach(index => {
+      const leaf = document.createElement('div');
+      leaf.className = 'edit-inline-leaf';
+      const img = pages[index].cloneNode(true);
+      img.removeAttribute('id');
+      leaf.append(img); spread.append(leaf);
+    });
+    previous.disabled = state === 0;
+    next.disabled = state === states.length - 1;
+    reader.querySelector('.edit-inline-status').textContent = (indexes.length === 1 ? 'Page ' : 'Pages ') + indexes.map(i => i + 1).join('–') + ' of ' + pages.length;
+  }
+  function turn(direction) {
+    const target = state + direction;
+    if (busy || target < 0 || target >= states.length) return;
+    const ghost = spread.cloneNode(true);
+    ghost.className = 'edit-inline-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.width = spread.offsetWidth + 'px';
+    ghost.style.height = spread.offsetHeight + 'px';
+    state = target; render();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    busy = true;
+    reader.append(ghost);
+    ghost.animate([{opacity:1,transform:'rotateY(0deg)'},{opacity:0,transform:'rotateY(' + (-direction * 35) + 'deg)'}],{duration:420,easing:'ease-out'}).finished.finally(() => { ghost.remove(); busy = false; });
+  }
+  previous.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+  reader.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); turn(event.key === 'ArrowRight' ? 1 : -1); }
+  });
+  render();
+})();
+</script></body>
 </html>
 
 
