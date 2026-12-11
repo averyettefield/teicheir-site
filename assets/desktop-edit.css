@@ -1,0 +1,24 @@
+.edit-reader { border:0; padding:38px 48px 18px; border-radius:18px; background:#f1eeea; color:#302a28; max-width:none; max-height:none; overflow:visible; box-shadow:0 20px 70px #0003; }
+.edit-reader::backdrop { background:rgba(38,34,38,.56); }
+.edit-reader-spread { position:relative; display:flex; height:min(78vh,calc((100vw - 160px) * .7072)); aspect-ratio:2828/2000; perspective:1800px; filter:drop-shadow(0 7px 9px #0002); }
+.edit-reader-leaf { width:50%; height:100%; position:relative; background:white; }
+.edit-reader-leaf img,.edit-reader-turn img { display:block; width:100%; height:100%; object-fit:contain; }
+.edit-reader-left { border-radius:3px 0 0 3px; }
+.edit-reader-right { border-radius:0 3px 3px 0; }
+.edit-reader-leaf::after { content:''; position:absolute; inset:0; pointer-events:none; }
+.edit-reader-left::after { background:linear-gradient(90deg,#00000003 0%,transparent 80%,#00000005 94%,#00000025 100%); box-shadow:inset 0 -1px 0 #0002; }
+.edit-reader-right::after { background:linear-gradient(90deg,#00000026,transparent 6%,transparent 98%,#00000006); box-shadow:inset 0 -1px 0 #0002; }
+.edit-reader-side { position:absolute; top:0; bottom:0; width:50%; padding:0; border:0; background:transparent!important; cursor:pointer; z-index:4; box-shadow:none!important; }
+.edit-reader-back { left:0; }
+.edit-reader-forward { right:0; }
+.edit-reader-side:disabled { cursor:default; }
+.edit-reader-side:focus-visible { outline:2px solid #986277; outline-offset:4px; }
+.edit-reader-toolbar { display:flex; align-items:center; justify-content:center; gap:22px; margin-top:14px; font:16px/1.3 Georgia,serif; }
+.edit-reader-toolbar button { border:0; background:transparent; color:inherit; font:24px/1 Georgia,serif; padding:8px 14px; cursor:pointer; }
+.edit-reader-toolbar button:disabled { opacity:.25; cursor:default; }
+.edit-reader-close { position:absolute; top:2px; right:9px; padding:3px 10px; border:0; background:transparent; color:inherit; font:30px/1 sans-serif; cursor:pointer; }
+.edit-reader-turn { position:absolute; top:0; height:100%; width:50%; background:#fff; z-index:6; pointer-events:none; backface-visibility:hidden; box-shadow:0 4px 12px #0002; }
+.edit-reader-turn-next { right:0; transform-origin:left center; }
+.edit-reader-turn-back { left:0; transform-origin:right center; }
+@media(min-width:761px) { .creator-site .brand-edit { cursor:zoom-in; } }
+@media(max-width:760px) { .edit-reader { display:none; } }
